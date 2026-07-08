@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación · Escapada de 2 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F2534;
+    --teal:#1B4A47;
+    --teal-2:#12332f;
+    --paper:#F5EFE1;
+    --paper-2:#EDE4CE;
+    --gold:#C9A24B;
+    --gold-dim:#8f7638;
+    --ember:#B85C46;
+    --ember-dark:#8f4433;
+    --text:#241E15;
+    --text-soft:#5c5340;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse at 20% -10%, #1c3f4c 0%, transparent 55%),
+      radial-gradient(ellipse at 90% 110%, #163832 0%, transparent 50%),
+      var(--ink);
+    font-family:'Inter', sans-serif;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .stage{
+    width:100%;
+    max-width:460px;
+  }
+  .ticket{
+    position:relative;
+    background:var(--paper);
+    border-radius:14px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,162,75,0.35);
+    overflow:hidden;
+    animation:rise .6s cubic-bezier(.2,.8,.25,1);
+  }
+  @keyframes rise{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .ticket::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px solid rgba(201,162,75,0.55);
+    border-radius:8px;
+    pointer-events:none;
+  }
+  .band{
+    background:linear-gradient(135deg, var(--teal), var(--teal-2));
+    color:var(--paper);
+    padding:22px 26px 18px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    justify-content:space-between;
+  }
+  .headline{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:28px;
+    line-height:1.15;
+    margin:10px 0 0;
+  }
+  .headline em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .perforation{
+    position:relative;
+    height:1px;
+    background:transparent;
+    border-top:2px dashed rgba(36,30,21,0.25);
+    margin:0 0;
+  }
+  .perforation::before,.perforation::after{
+    content:"";
+    position:absolute;
+    top:-9px;
+    width:18px;height:18px;
+    background:var(--ink);
+    border-radius:50%;
+  }
+  .perforation::before{left:-9px;}
+  .perforation::after{right:-9px;}
+  .body-area{
+    padding:26px 26px 28px;
+  }
+  .lede{
+    font-size:15px;
+    color:var(--text-soft);
+    line-height:1.5;
+    margin:0 0 22px;
+  }
+  .fineprint{
+    font-family:'Space Mono', monospace;
+    font-size:11.5px;
+    color:var(--gold-dim);
+    letter-spacing:.02em;
+  }
+  .btn-row{
+    display:flex;
+    gap:12px;
+    margin-top:22px;
+  }
+  button{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:14.5px;
+    border:none;
+    border-radius:8px;
+    padding:14px 20px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    flex:1;
+  }
+  button:focus-visible{
+    outline:3px solid var(--gold);
+    outline-offset:2px;
+  }
+  .btn-primary{
+    background:var(--ember);
+    color:var(--paper);
+    box-shadow:0 10px 22px -10px rgba(184,92,70,0.7);
+  }
+  .btn-primary:hover{background:var(--ember-dark); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--text-soft);
+    border:1.5px solid rgba(36,30,21,0.25);
+  }
+  .btn-ghost:hover{border-color:var(--text-soft); color:var(--text);}
+  .btn-full{
+    width:100%;
+    background:var(--teal);
+    color:var(--paper);
+  }
+  .btn-full:hover{background:var(--teal-2); transform:translateY(-1px);}
+  .btn-full:disabled{
+    background:#c9c2ac;
+    color:#8a8368;
+    cursor:not-allowed;
+    transform:none;
+  }
+  h2.q{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:21px;
+    margin:0 0 4px;
+  }
+  .sub-note{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    color:var(--gold-dim);
+    margin:2px 0 18px;
+  }
+  /* calendar */
+  .cal-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .cal-month{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--text-soft);
+  }
+  .cal-grid{
+    display:grid;
+    grid-template-columns:repeat(7, 1fr);
+    gap:6px;
+    margin-bottom:6px;
+  }
+  .cal-dow{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    color:var(--text-soft);
+    padding-bottom:2px;
+  }
+  .cal-day{
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:7px;
+    font-size:13.5px;
+    background:var(--paper-2);
+    border:1.5px solid transparent;
+    cursor:pointer;
+    color:var(--text);
+    user-select:none;
+    transition:all .12s ease;
+  }
+  .cal-day.disabled{
+    opacity:.32;
+    cursor:not-allowed;
+  }
+  .cal-day.selected{
+    background:var(--teal);
+    color:var(--paper);
+    border-color:var(--gold);
+  }
+  .cal-day:not(.disabled):hover{
+    border-color:var(--gold-dim);
+  }
+  .pref-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-top:16px;
+    padding:12px 14px;
+    background:var(--paper-2);
+    border-radius:9px;
+  }
+  .pref-row input{margin-top:3px;}
+  .pref-row label{
+    font-size:13px;
+    color:var(--text-soft);
+    line-height:1.4;
+    cursor:pointer;
+  }
+  textarea{
+    width:100%;
+    font-family:'Inter', sans-serif;
+    font-size:14px;
+    padding:12px 14px;
+    border-radius:9px;
+    border:1.5px solid rgba(36,30,21,0.2);
+    background:var(--paper-2);
+    color:var(--text);
+    resize:vertical;
+    min-height:90px;
+  }
+  textarea:focus-visible, textarea:focus{
+    outline:2px solid var(--gold);
+    outline-offset:1px;
+  }
+  .dest-card{
+    background:var(--paper-2);
+    border:1.5px dashed var(--gold-dim);
+    border-radius:9px;
+    padding:14px 16px;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .dest-mark{
+    font-family:'Fraunces', serif;
+    font-size:26px;
+    color:var(--gold-dim);
+  }
+  .dest-text b{display:block; font-size:14px;}
+  .dest-text span{font-size:12px; color:var(--text-soft);}
+  .stamp{
+    position:absolute;
+    top:18px; right:22px;
+    font-family:'Space Mono', monospace;
+    font-weight:700;
+    font-size:13px;
+    color:var(--ember);
+    border:2.5px solid var(--ember);
+    border-radius:6px;
+    padding:5px 9px;
+    transform:rotate(-9deg) scale(0);
+    letter-spacing:.06em;
+    animation:stamp-in .45s .35s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes stamp-in{
+    to{transform:rotate(-9deg) scale(1);}
+  }
+  .summary{
+    background:var(--paper-2);
+    border-radius:9px;
+    padding:14px 16px;
+    margin-top:6px;
+  }
+  .summary dt{
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--gold-dim);
+    margin-top:12px;
+  }
+  .summary dt:first-child{margin-top:0;}
+  .summary dd{
+    margin:3px 0 0;
+    font-size:13.5px;
+    color:var(--text);
+    line-height:1.4;
+  }
+  .footer-link{
+    text-align:center;
+    margin-top:18px;
+  }
+  .footer-link button{
+    background:none;
+    border:none;
+    color:rgba(245,239,225,0.35);
+    font-size:11px;
+    cursor:pointer;
+    padding:6px;
+    flex:none;
+  }
+  .footer-link button:hover{color:rgba(245,239,225,0.6);}
+  .hidden{display:none !important;}
+  .admin-list{
+    margin-top:14px;
+    max-height:260px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .admin-item{
+    background:var(--paper-2);
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:12.5px;
+  }
+  .admin-item b{display:block; font-size:12px; color:var(--teal); margin-bottom:2px;}
+  .loading{
+    text-align:center;
+    color:rgba(245,239,225,0.6);
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="app"></div>
+
+<script>
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwvdjrkd';
+
+let state = {
+  decision: null,
+  dates: [],
+  weekdayPref: false,
+  comment: '',
+};
+let screen = 'loading';
+let calMonthOffset = 0;
+
+function checkCompleted(){
+  try{
+    return localStorage.getItem('escapada_completed') === 'true';
+  }catch(e){ return false; }
+}
+
+function markCompleted(){
+  try{ localStorage.setItem('escapada_completed', 'true'); }catch(e){}
+}
+
+async function saveResponse(finalState){
+  try{
+    const payload = {
+      decision: finalState.decision,
+      fechas: finalState.dates.map(d => fmtDate(new Date(d))).join(', ') || '—',
+      preferencia_entre_semana: finalState.weekdayPref ? 'Sí' : 'No',
+      comentario: finalState.comment && finalState.comment.trim() ? finalState.comment : 'Ninguno',
+      enviado: new Date().toLocaleString('es-ES'),
+    };
+    await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+  }catch(e){ console.error('No se pudo enviar la respuesta', e); }
+}
+
+function fmtDate(d){
+  return d.toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'short'});
+}
+
+function render(){
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  const ticket = document.createElement('div');
+  ticket.className = 'ticket';
+
+  const band = document.createElement('div');
+  band.className = 'band';
+  band.innerHTML = `<div class="eyebrow"><span>Escapada · 2 días</span><span>&#10022;</span></div>
+  <div class="headline">${bandTitle()}</div>`;
+  ticket.appendChild(band);
+
+  if(screen !== 'start' && screen !== 'locked'){
+    const perf = document.createElement('div');
+    perf.className = 'perforation';
+    ticket.appendChild(perf);
+  }
+
+  const bodyArea = document.createElement('div');
+  bodyArea.className = 'body-area';
+  bodyArea.style.position = 'relative';
+  renderScreen(bodyArea);
+  ticket.appendChild(bodyArea);
+
+  app.appendChild(ticket);
+}
+
+function bandTitle(){
+  switch(screen){
+    case 'loading': return 'Un momento…';
+    case 'start': return 'Tienes algo <em>esperando</em>';
+    case 'invite': return '¡Felicidades!';
+    case 'declined': return 'Entendido';
+    case 'calendar': return 'Cuándo te va bien';
+    case 'destination': return 'Ya está todo listo';
+    case 'final': return '¡Confirmado!';
+    case 'locked': return 'Ya has respondido';
+    default: return '';
+  }
+}
+
+function renderScreen(el){
+  if(screen === 'loading'){
+    el.innerHTML = `<p class="loading">Cargando invitación…</p>`;
+    return;
+  }
+  if(screen === 'start'){
+    el.innerHTML = `
+      <p class="lede">Hay una invitación esperándote. Solo tienes que pulsar para descubrirla.</p>
+      <button class="btn-full" id="btn-start">Empezar</button>
+    `;
+    el.querySelector('#btn-start').onclick = () => { screen = 'invite'; render(); };
+    return;
+  }
+  if(screen === 'invite'){
+    el.innerHTML = `
+      <p class="lede">Ha sido invitada a una escapada de <strong>2 días</strong>. Acepta la invitación para continuar.</p>
+      <div class="btn-row">
+        <button class="btn-ghost" id="btn-decline">Rechazar</button>
+        <button class="btn-primary" id="btn-accept">Aceptar</button>
+      </div>
+    `;
+    el.querySelector('#btn-accept').onclick = () => { state.decision = 'aceptada'; screen = 'calendar'; render(); };
+    el.querySelector('#btn-decline').onclick = async () => {
+      state.decision = 'rechazada';
+      screen = 'declined';
+      render();
+      await saveResponse(state);
+      await markCompleted();
+    };
+    return;
+  }
+  if(screen === 'declined'){
+    el.innerHTML = `
+      <p class="lede">Se ha registrado tu respuesta. Gracias por avisar — quizá en otra ocasión.</p>
+      <p class="fineprint">Esta invitación ya no puede volver a abrirse.</p>
+    `;
+    return;
+  }
+  if(screen === 'calendar'){
+    el.innerHTML = `
+      <h2 class="q">Selecciona disponibilidad y preferencia</h2>
+      <p class="sub-note">Salida más tranquila entre semana</p>
+      <div id="cal-container"></div>
+      <div class="pref-row">
+        <input type="checkbox" id="pref-weekday" ${state.weekdayPref ? 'checked' : ''}>
+        <label for="pref-weekday">Prefiero salir entre semana (más tranquilo, menos gente)</label>
+      </div>
+      <button class="btn-full" id="btn-cal-continue" style="margin-top:20px;" ${state.dates.length === 0 ? 'disabled' : ''}>Continuar</button>
+    `;
+    renderCalendar(el.querySelector('#cal-container'));
+    el.querySelector('#pref-weekday').onchange = (e) => { state.weekdayPref = e.target.checked; };
+    el.querySelector('#btn-cal-continue').onclick = () => { screen = 'destination'; render(); };
+    return;
+  }
+  if(screen === 'destination'){
+    el.innerHTML = `
+      <div class="dest-card">
+        <div class="dest-mark">?</div>
+        <div class="dest-text">
+          <b>El destino es sorpresa</b>
+          <span>Ya está seleccionado — no hace falta que elijas nada más.</span>
+        </div>
+      </div>
+      <h2 class="q">¿Desea añadir algún comentario?</h2>
+      <p class="sub-note">Opcional</p>
+      <textarea id="comment-box" placeholder="Escribe aquí si quieres añadir algo…">${state.comment}</textarea>
+      <button class="btn-full" id="btn-dest-continue" style="margin-top:18px;">Continuar</button>
+    `;
+    el.querySelector('#comment-box').oninput = (e) => { state.comment = e.target.value; };
+    el.querySelector('#btn-dest-continue').onclick = async () => {
+      state.comment = el.querySelector('#comment-box').value;
+      screen = 'final';
+      render();
+      await saveResponse(state);
+      await markCompleted();
+    };
+    return;
+  }
+  if(screen === 'final'){
+    const stamp = document.createElement('div');
+    stamp.className = 'stamp';
+    stamp.textContent = 'CONFIRMADO';
+    el.appendChild(stamp);
+
+    const content = document.createElement('div');
+    content.innerHTML = `
+      <p class="lede">¡Felicidades! Serás informada brevemente sobre la confirmación de la cita.</p>
+      <dl class="summary">
+        <dt>Respuesta</dt><dd>Invitación aceptada</dd>
+        <dt>Fechas de disponibilidad</dt>
+        <dd>${state.dates.length ? state.dates.map(d => fmtDate(new Date(d))).join(', ') : '—'}</dd>
+        <dt>Preferencia</dt>
+        <dd>${state.weekdayPref ? 'Salida entre semana (más tranquila)' : 'Sin preferencia especial'}</dd>
+        <dt>Destino</dt>
+        <dd>Sorpresa — ya seleccionado</dd>
+        <dt>Comentario</dt>
+        <dd>${state.comment && state.comment.trim() ? escapeHtml(state.comment) : 'Ninguno'}</dd>
+      </dl>
+      <p class="fineprint" style="margin-top:16px;">Esta invitación ya ha sido respondida y no puede volver a abrirse.</p>
+    `;
+    el.appendChild(content);
+    return;
+  }
+  if(screen === 'locked'){
+    el.innerHTML = `<p class="lede">Ya has respondido a esta invitación. ¡Gracias!</p>`;
+    return;
+  }
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+function renderCalendar(container){
+  const today = new Date();
+  const base = new Date(today.getFullYear(), today.getMonth() + calMonthOffset, 1);
+  const monthName = base.toLocaleDateString('es-ES', {month:'long', year:'numeric'});
+  const firstDay = new Date(base.getFullYear(), base.getMonth(), 1);
+  const startWeekday = (firstDay.getDay() + 6) % 7; // Monday=0
+  const daysInMonth = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+
+  let cells = '';
+  for(let i=0;i<startWeekday;i++) cells += `<div></div>`;
+  for(let d=1; d<=daysInMonth; d++){
+    const dateObj = new Date(base.getFullYear(), base.getMonth(), d);
+    const iso = dateObj.toISOString().slice(0,10);
+    const isPast = dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const isSelected = state.dates.includes(iso);
+    cells += `<div class="cal-day ${isPast ? 'disabled' : ''} ${isSelected ? 'selected' : ''}" data-date="${iso}">${d}</div>`;
+  }
+
+  container.innerHTML = `
+    <div class="cal-head">
+      <button class="btn-ghost" id="cal-prev" style="flex:none; padding:6px 10px;" ${calMonthOffset<=0 ? 'disabled style="opacity:.3"' : ''}>&#8249;</button>
+      <span class="cal-month">${monthName}</span>
+      <button class="btn-ghost" id="cal-next" style="flex:none; padding:6px 10px;">&#8250;</button>
+    </div>
+    <div class="cal-grid">
+      <div class="cal-dow">L</div><div class="cal-dow">M</div><div class="cal-dow">X</div>
+      <div class="cal-dow">J</div><div class="cal-dow">V</div><div class="cal-dow">S</div><div class="cal-dow">D</div>
+      ${cells}
+    </div>
+  `;
+  container.querySelectorAll('.cal-day:not(.disabled)').forEach(cell => {
+    cell.onclick = () => {
+      const iso = cell.dataset.date;
+      const idx = state.dates.indexOf(iso);
+      if(idx === -1) state.dates.push(iso); else state.dates.splice(idx,1);
+      renderCalendar(container);
+      const contBtn = document.getElementById('btn-cal-continue');
+      if(contBtn) contBtn.disabled = state.dates.length === 0;
+    };
+  });
+  const prevBtn = container.querySelector('#cal-prev');
+  if(prevBtn && calMonthOffset>0) prevBtn.onclick = () => { calMonthOffset--; renderCalendar(container); };
+  container.querySelector('#cal-next').onclick = () => { calMonthOffset++; renderCalendar(container); };
+}
+
+(function init(){
+  screen = checkCompleted() ? 'locked' : 'start';
+  render();
+})();
+</script>
+</body>
+</html>
